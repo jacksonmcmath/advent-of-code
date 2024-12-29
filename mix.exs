@@ -21,7 +21,8 @@ defmodule AdventOfCode.MixProject do
     [
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
       {:httpoison, "~> 2.0"},
-      {:floki, "~> 0.35.0"}
+      {:floki, "~> 0.35.0"},
+      {:range_set, "~> 1.0.0"}
     ]
   end
 end
