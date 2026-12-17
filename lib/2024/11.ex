@@ -3,7 +3,6 @@ defmodule AdventOfCode.Y2024.D11 do
   --- Day 11: Plutonian Pebbles ---
   Puzzle Link: https://adventofcode.com/2024/day/11
   """
-  require Integer
   @behaviour AdventOfCode.Puzzle
 
   defp input(), do: AdventOfCode.get_input!(2024, 11)
