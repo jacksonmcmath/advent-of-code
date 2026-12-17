@@ -3,10 +3,10 @@ defmodule AdventOfCode do
   Solves puzzles for the given year and day.
   """
 
-  @latest_year 2024
+  @latest_year 2026
 
   @typedoc "A valid Advent of Code year."
-  @type year() :: 2015..2024
+  @type year() :: 2015..2026
 
   @typedoc "A valid Advent of Code day."
   @type day() :: 1..25
@@ -90,10 +90,10 @@ defmodule AdventOfCode do
   end
 
   defp fetch!(year, day) do
-    HTTPoison.start()
+    {:ok, _} = Application.ensure_all_started(:req)
 
     "https://adventofcode.com/#{year}/day/#{day}/input"
-    |> HTTPoison.get([{"cookie", "session=#{session_token()}"}])
+    |> Req.get(headers: %{"Cookie" => "session=#{session_token()}"})
     |> then(fn
       {:ok, %{body: body}} -> body
       _ -> nil

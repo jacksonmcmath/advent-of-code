@@ -5,7 +5,7 @@ defmodule AdventOfCode.MixProject do
     [
       app: :advent_of_code,
       version: "0.1.0",
-      elixir: "~> 1.16",
+      elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
@@ -19,9 +19,9 @@ defmodule AdventOfCode.MixProject do
 
   defp deps do
     [
-      {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
-      {:httpoison, "~> 2.0"},
-      {:floki, "~> 0.35.0"},
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:req, "~> 0.7"},
+      {:floki, "~> 0.38"},
       {:range_set, "~> 1.0.0"}
     ]
   end

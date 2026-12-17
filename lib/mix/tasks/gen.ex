@@ -36,12 +36,12 @@ defmodule Mix.Tasks.Gen do
   end
 
   defp get_puzzle_title(year, day) do
-    HTTPoison.start()
+    {:ok, _} = Application.ensure_all_started(:req)
 
     "https://adventofcode.com/#{year}/day/#{day}"
-    |> HTTPoison.get()
+    |> Req.get()
     |> then(fn
-      {:ok, %HTTPoison.Response{body: body}} -> body
+      {:ok, %Req.Response{body: body}} -> body
       _ -> nil
     end)
     |> Floki.parse_document!()
